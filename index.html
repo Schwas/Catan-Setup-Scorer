@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catan Setup + Game Log</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Catan Companion</p>
+          <h1>Set up the island fast, then save what happened when the game ends.</h1>
+          <p class="hero-text">
+            Generate a fresh base-game board, keep the setup visible during play,
+            and record each player’s roads, points, cities, houses, and development
+            cards so your group can look back later.
+          </p>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-stat">
+            <span>Mode</span>
+            <strong>Base Game</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Tiles</span>
+            <strong>19 Hexes</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Saved Games</span>
+            <strong id="savedGameCount">0</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="panel setup-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Board Setup</p>
+              <h2>Generate a legal island</h2>
+            </div>
+            <div class="board-actions">
+              <button id="randomizeBoardBtn" class="button button-primary">Randomize Board</button>
+              <button id="balancedBoardBtn" class="button button-secondary">Balanced Board</button>
+            </div>
+          </div>
+
+          <div class="setup-controls">
+            <label class="toggle">
+              <input id="balancedOnLoad" type="checkbox" checked />
+              <span>Prefer balanced setup on refresh</span>
+            </label>
+            <button id="copySetupBtn" class="button button-ghost">Copy Setup Summary</button>
+          </div>
+
+          <div class="board-and-legend">
+            <div class="board-frame">
+              <div id="board" class="board" aria-label="Generated Catan board">
+                <div class="board-water"></div>
+                <div id="portRing" class="port-ring" aria-hidden="true"></div>
+                <div id="tileLayer" class="tile-layer"></div>
+              </div>
+            </div>
+
+            <div class="legend">
+              <h3>What’s shown</h3>
+              <ul>
+                <li><span class="legend-chip forest"></span> Wood</li>
+                <li><span class="legend-chip pasture"></span> Sheep</li>
+                <li><span class="legend-chip field"></span> Wheat</li>
+                <li><span class="legend-chip hill"></span> Brick</li>
+                <li><span class="legend-chip mountain"></span> Ore</li>
+                <li><span class="legend-chip desert"></span> Desert / Robber</li>
+              </ul>
+              <p id="setupMeta" class="setup-meta"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel tracker-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">Game Log</p>
+              <h2>Track the final board state</h2>
+            </div>
+            <button id="addPlayerBtn" class="button button-primary">Add Player</button>
+          </div>
+
+          <div id="playerList" class="player-list"></div>
+
+          <div class="tracker-actions">
+            <button id="saveGameBtn" class="button button-primary">Save Finished Game</button>
+            <button id="resetPlayersBtn" class="button button-ghost">Reset Inputs</button>
+          </div>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-kicker">History</p>
+              <h2>Look back at old games</h2>
+            </div>
+            <button id="clearHistoryBtn" class="button button-ghost button-danger">Clear History</button>
+          </div>
+
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="playerTemplate">
+      <article class="player-card">
+        <div class="player-card-header">
+          <div class="identity-row">
+            <input class="player-name" type="text" maxlength="24" placeholder="Player name" />
+            <select class="player-color" aria-label="Player color">
+              <option value="red">Red</option>
+              <option value="blue">Blue</option>
+              <option value="white">White</option>
+              <option value="orange">Orange</option>
+              <option value="green">Green</option>
+              <option value="brown">Brown</option>
+            </select>
+          </div>
+          <button class="icon-button remove-player" type="button" aria-label="Remove player">Remove</button>
+        </div>
+
+        <div class="stat-grid">
+          <label>
+            <span>Points</span>
+            <input class="player-stat" data-stat="points" type="number" min="0" max="20" value="0" />
+          </label>
+          <label>
+            <span>Roads</span>
+            <input class="player-stat" data-stat="roads" type="number" min="0" max="15" value="0" />
+          </label>
+          <label>
+            <span>Cities</span>
+            <input class="player-stat" data-stat="cities" type="number" min="0" max="4" value="0" />
+          </label>
+          <label>
+            <span>Houses</span>
+            <input class="player-stat" data-stat="houses" type="number" min="0" max="5" value="0" />
+          </label>
+          <label>
+            <span>Dev Cards</span>
+            <input class="player-stat" data-stat="devCards" type="number" min="0" max="25" value="0" />
+          </label>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
